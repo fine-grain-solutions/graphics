@@ -102,3 +102,32 @@ This writes every scheme as SVG, PDF (for print) and a 3000×2000 PNG into `svg/
 **Adding a color scheme**
 
 Add one line to `build.sh` with a name and four colors (background, network and text, star, lines), then run it. Use `none` as the background for a transparent version.
+
+### Dont Tread On Me (USB)
+
+The snake is a single cable coiled in a spiral, rising into the end of a USB symbol, above "DONT TREAD ON ME". Drawn as a 3:2 vector like the flag above.
+
+| | | |
+|---|---|---|
+| ![Gadsden yellow](flags/dont-tread-on-me/svg/gadsden-yellow.svg) **gadsden-yellow** | ![Classic](flags/dont-tread-on-me/svg/classic.svg) **classic** | ![Inverted](flags/dont-tread-on-me/svg/inverted.svg) **inverted** |
+| ![FGS dark](flags/dont-tread-on-me/svg/fgs-dark.svg) **fgs-dark** | ![Lone star](flags/dont-tread-on-me/svg/lone-star.svg) **lone-star** | ![Navy](flags/dont-tread-on-me/svg/navy.svg) **navy** |
+| ![Parchment](flags/dont-tread-on-me/svg/parchment.svg) **parchment** | ![Terminal](flags/dont-tread-on-me/svg/terminal.svg) **terminal** | |
+
+Two more have no background: `transparent-black` and `transparent-white`.
+
+| Scheme | Background | Snake and text | Dot, square and arrow |
+|---|---|---|---|
+| gadsden-yellow | `#F5C518` | `#111111` | `#111111` |
+| classic | `#FFFFFF` | `#111111` | `#111111` |
+| inverted | `#0B0B0C` | `#F2F2F0` | `#F2F2F0` |
+| fgs-dark | `#0B0B0C` | `#E8E8E6` | `#EC5C39` |
+| lone-star | `#FFFFFF` | `#002868` | `#BF0A30` |
+| navy | `#002868` | `#FFFFFF` | `#FFFFFF` |
+| parchment | `#EDE3CC` | `#1E1A14` | `#1E1A14` |
+| terminal | `#000000` | `#33FF66` | `#33FF66` |
+| transparent-black | none | `#111111` | `#111111` |
+| transparent-white | none | `#FFFFFF` | `#FFFFFF` |
+
+**Files:** `flags/dont-tread-on-me/` has the same layout as the flag above: `svg/` (text converted to outlines), `pdf/` for print, `png/` at 3000×2000, and `source/` with `flag.typ` and `build.sh`.
+
+**Rebuilding:** run `sh flags/dont-tread-on-me/source/build.sh` with [Typst](https://typst.app) installed. To add a scheme, add a line to `build.sh` with a name and three colors (background, snake and text, accent for the dot, square and arrow).
