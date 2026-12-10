@@ -2,6 +2,61 @@
 
 Collection of graphics and media from Fine Grain Solutions.
 
+- [Logos](#logos)
+- [Stream screens](#stream-screens)
+- [Flags](#flags)
+
+## Logos
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logos/svg/fgs-lockup-horizontal-light.svg">
+  <img src="logos/svg/fgs-lockup-horizontal-dark.svg" alt="Fine Grain Solutions lockup" width="600">
+</picture>
+
+A magnifying glass over a circuit board, set in Paper Mono.
+
+| Folder | What's inside |
+|---|---|
+| `logos/svg/` | Vector logos: `mark` (the magnifier alone), `wordmark` (the name alone), and `lockup` (both) in horizontal, stacked and compact layouts. `light` versions are for dark backgrounds, `dark` versions for light ones. |
+| `logos/png/` | The same logos at 1200 px wide, each on a `dark`, `light` or `transparent` background, as named after the `--`. |
+| `logos/favicon/` | Site icons: `favicon.ico`, PNGs from 16 to 512 px, and a simplified mark (`fgs-favicon-16`) that stays readable at tiny sizes. |
+| `logos/banners/` | GitHub profile banners (2560×640, dark and light) and the X header (1500×500). |
+| `logos/pfps/` | Profile pictures: X (1000×1000, dark or transparent) and Tindie (250×250). |
+| `logos/animated/` | A 3.5 second looping logo animation as MP4, in 1080×1080 (square) and 1200×630 (link preview), each with a still poster frame. |
+
+| Banner, dark | Banner, light |
+|---|---|
+| ![GitHub banner, dark](logos/banners/fgs-github-banner-dark-2560x640.png) | ![GitHub banner, light](logos/banners/fgs-github-banner-light-2560x640.png) |
+
+<img src="logos/pfps/fgs-x-profile-dark-1000.png" alt="Profile picture" width="160"> <img src="logos/animated/fgs-logo-anim-1200x630-poster.png" alt="Logo animation poster frame" width="305">
+
+**Rebuilding the animation:** the animation is an HTML page (`logos/animated/source/fgs-logo-anim.html`) recorded frame by frame with headless Chrome. It needs Node.js, Google Chrome and ffmpeg:
+
+```sh
+cd logos/animated/source
+npm install
+node render.js 1080 1080 fgs-logo-anim-1080x1080.mp4
+node render.js 1200 630 fgs-logo-anim-1200x630.mp4
+```
+
+Each run writes the MP4 and a matching `-poster.png`. `render.js` expects Chrome at `/usr/bin/google-chrome`.
+
+## Stream screens
+
+Full HD (1920×1080) screens for livestreams.
+
+| Starting soon | Be right back | Stream ending |
+|---|---|---|
+| ![Starting soon](stream/starting-soon-1920x1080.png) | ![Be right back](stream/be-right-back-1920x1080.png) | ![Stream ending](stream/stream-ending-1920x1080.png) |
+
+**Rebuilding or making a new screen:** install [Typst](https://typst.app) and the [Paper Mono](https://github.com/paper-design/paper-mono) font (SIL Open Font License), then run:
+
+```sh
+sh stream/source/build.sh /path/to/paper-mono/fonts/ttf
+```
+
+Leave out the font path if Paper Mono is installed on your system. To add a screen, add a line to `build.sh` with a file name, the small orange label, and the big headline.
+
 ## Flags
 
 ### Come and Take It (neural network)

@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#0d0d0f;overflow:hidden}
+#stage{position:relative;width:100vw;height:100vh;background:radial-gradient(ellipse at 50% 45%,#1a1a1e 0%,#0d0d0f 70%);display:flex;align-items:center;justify-content:center}
+#logo{width:78vw;max-height:40vh}
+body.square #logo{width:84vw}
+#glow{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,30%) 50%,rgba(236,92,57,.10),transparent 35%);pointer-events:none}
+</style></head><body><div id="stage"><div id="glow"></div><div id="wrap"></div></div>
+<script>
+const P=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+const E=x=>1-Math.pow(1-x,3);
+let els={};
+async function init(square){
+  if(square)document.body.classList.add('square');
+  const s=await (await fetch('logo-source.svg')).text();
+  document.getElementById('wrap').innerHTML=s;
+  const root=document.querySelector('#wrap>svg');root.id='logo';
+  const mark=root.querySelector(':scope>svg');
+  const kids=[...mark.children].filter(e=>e.tagName!='defs');
+  els.handle=kids[0];els.band=kids[1];els.ring=kids[2];
+  els.circuit=mark.querySelector('[clip-path="url(#d)"]');
+  els.grey=kids.find(e=>e.getAttribute('stroke')=='#8c8c92');
+  els.base=kids[kids.length-1];els.rim=[...mark.querySelectorAll('ellipse[fill="#8c8c92"]')].filter(e=>!e.closest('mask'));
+  els.word=[...root.children].filter(e=>e!==mark);
+  els.strokes=[...els.circuit.querySelectorAll('path')].filter(p=>p.closest('[fill="none"]')||p.getAttribute('fill')=='none');
+  els.fills=[...els.circuit.querySelectorAll('*:not(g)')].filter(p=>!els.strokes.includes(p));
+  els.strokes.forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray='1 1'});
+  // wordmark wipe clip
+  const ns='http://www.w3.org/2000/svg';
+  const defs=mark.querySelector('defs');
+  const bb=els.word.map(w=>w.getBBox()).reduce((a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),r:Math.max(a.r,b.x+b.width),b:Math.max(a.b,b.y+b.height)}),{x:1e9,y:1e9,r:-1e9,b:-1e9});
+  els.bb=bb;
+  const cp=document.createElementNS(ns,'clipPath');cp.id='wipe';
+  const r=document.createElementNS(ns,'rect');r.setAttribute('y',bb.y-10);r.setAttribute('height',bb.b-bb.y+20);r.setAttribute('x',bb.x-5);cp.appendChild(r);root.appendChild(cp);els.wr=r;
+  const g=document.createElementNS(ns,'g');g.setAttribute('clip-path','url(#wipe)');els.word.forEach(w=>g.appendChild(w));root.appendChild(g);
+  const cur=document.createElementNS(ns,'rect');cur.setAttribute('y',bb.y-4);cur.setAttribute('height',bb.b-bb.y+8);cur.setAttribute('width',5);cur.setAttribute('fill','#ec5c39');root.appendChild(cur);els.cur=cur;
+  // glint over lens (in mark coords)
+  const lg=document.createElementNS(ns,'linearGradient');lg.id='gl';lg.setAttribute('x1',0);lg.setAttribute('x2',1);
+  lg.innerHTML='<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>';
+  defs.appendChild(lg);
+  const lc=document.createElementNS(ns,'clipPath');lc.id='lensclip';
+  const lp=els.ring.cloneNode();lp.removeAttribute('fill-rule');lc.appendChild(lp);defs.appendChild(lc);
+  const gg=document.createElementNS(ns,'g');gg.setAttribute('clip-path','url(#lensclip)');
+  const gr=document.createElementNS(ns,'rect');gr.setAttribute('y',-200);gr.setAttribute('height',1400);gr.setAttribute('width',160);gr.setAttribute('fill','url(#gl)');
+  gg.appendChild(gr);mark.appendChild(gg);els.glint=gr;
+  window.ready=true;
+}
+// 3.5 s loop @30fps (105 frames). Build 0-2.2s, hold 2.2-2.9, simultaneous un-draw 2.9-3.4, blank 3.4-3.5
+function render(t){
+  const u=1-E(P(t,2.9,3.4)); // un-draw factor (1 = drawn)
+  const ring=E(P(t,0.05,0.4))*u;
+  els.ring.style.opacity=ring;els.rim.forEach(e=>e.style.opacity=ring);
+  const h=E(P(t,0.2,0.5))*u;
+  els.handle.style.opacity=h;els.handle.style.transform=`translate(${(1-h)*60}px,${(1-h)*28}px)`;
+  els.band.style.opacity=E(P(t,0.48,0.6))*u;
+  if(!els.gp){els.grey.setAttribute('pathLength',1);els.grey.style.strokeDasharray='1 1';els.gp=1;}
+  const g=E(P(t,0.65,0.95))*u;
+  els.grey.style.strokeDashoffset=1-g;els.grey.style.opacity=g>0?1:0;
+  els.base.style.opacity=E(P(t,0.65,0.8))*u;
+  els.base.style.transformOrigin='130px 815px';els.base.style.transform=`scale(${0.6+0.4*E(P(t,0.65,0.8))*u})`;
+  const n=els.strokes.length;
+  els.strokes.forEach((p,i)=>{const s0=1.0+0.15*i/Math.max(1,n-1);const k=E(P(t,s0,s0+0.3))*u;p.style.strokeDashoffset=1-k;p.style.opacity=k>0?1:0});
+  els.fills.forEach(p=>p.style.opacity=E(P(t,1.45,1.6))*u);
+  const bb=els.bb,w=P(t,1.7,2.2)*u;
+  els.wr.setAttribute('width',(bb.r-bb.x+10)*w);
+  els.cur.setAttribute('x',bb.x-5+(bb.r-bb.x+10)*w+3);
+  let c=0;if(t>=1.65&&t<2.2)c=1;else if(t>=2.2&&t<2.9)c=Math.floor((t-2.2)/0.25)%2==0?1:0;else if(t>=2.9&&t<3.4)c=1;
+  els.cur.style.opacity=c;
+  const gx=P(t,2.3,2.65);els.glint.setAttribute('x',-200+gx*1000);els.glint.style.opacity=(gx>0&&gx<1)?1:0;
+  const gl=document.getElementById('glow');gl.style.setProperty('--gx',(20+gx*20)+'%');gl.style.opacity=E(P(t,0.1,1.0))*u;
+}
+</script></body></html>
