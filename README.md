@@ -5,6 +5,7 @@ Collection of graphics and media from Fine Grain Solutions.
 - [Logos](#logos)
 - [Stream screens](#stream-screens)
 - [Flags](#flags)
+- [License](#license)
 
 ## Logos
 
@@ -131,3 +132,7 @@ Two more have no background: `transparent-black` and `transparent-white`.
 **Files:** `flags/dont-tread-on-me/` has the same layout as the flag above: `svg/` (text converted to outlines), `pdf/` for print, `png/` at 3000×2000, and `source/` with `flag.typ` and `build.sh`.
 
 **Rebuilding:** run `sh flags/dont-tread-on-me/source/build.sh` with [Typst](https://typst.app) installed. To add a scheme, add a line to `build.sh` with a name and three colors (background, snake and text, accent for the dot, square and arrow).
+
+## License
+
+Licensed under [CC BY-NC 4.0](LICENSE.md): free to share and adapt with credit, no commercial use without written permission. See [LICENSE.md](LICENSE.md) for how to give credit.
