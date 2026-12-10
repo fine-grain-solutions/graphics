@@ -13,11 +13,11 @@ Collection of graphics and media from Fine Grain Solutions.
   <img src="logos/svg/fgs-lockup-horizontal-dark.svg" alt="Fine Grain Solutions lockup" width="600">
 </picture>
 
-A magnifying glass over a circuit board, set in Paper Mono.
+A magnifying glass over a single grain of rice, the "grain" in Fine Grain Solutions. The name is set in Paper Mono.
 
 | Folder | What's inside |
 |---|---|
-| `logos/svg/` | Vector logos: `mark` (the magnifier alone), `wordmark` (the name alone), and `lockup` (both) in horizontal, stacked and compact layouts. `light` versions are for dark backgrounds, `dark` versions for light ones. |
+| `logos/svg/` | Vector logos: `mark` (the magnifier and grain alone), `wordmark` (the name alone), and `lockup` (both) in horizontal, stacked and compact layouts. `light` versions are for dark backgrounds, `dark` versions for light ones. |
 | `logos/png/` | The same logos at 1200 px wide, each on a `dark`, `light` or `transparent` background, as named after the `--`. |
 | `logos/favicon/` | Site icons: `favicon.ico`, PNGs from 16 to 512 px, and a simplified mark (`fgs-favicon-16`) that stays readable at tiny sizes. |
 | `logos/banners/` | GitHub profile banners (2560×640, dark and light) and the X header (1500×500). |
