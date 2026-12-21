@@ -133,6 +133,45 @@ Two more have no background: `transparent-black` and `transparent-white`.
 
 **Rebuilding:** run `sh flags/dont-tread-on-me/source/build.sh` with [Typst](https://typst.app) installed. To add a scheme, add a line to `build.sh` with a name and three colors (background, snake and text, accent for the dot, square and arrow).
 
+### Come and Take It (GPU, 2-fan and 3-fan)
+
+A PCIe GPU silhouette under a lone star, above "COME AND TAKE IT", in both **2-fan** and **3-fan** versions. Drawn as clean 3:2 vectors with true `evenodd` cutouts for the fan blades, hubs, and PCIe edge connector pins so the transparent variants drop cleanly onto any background.
+
+**2-fan**
+
+| | | |
+|---|---|---|
+| ![2-fan Classic](flags/come-and-take-it-gpu/2-fan/svg/classic.svg) **classic** | ![2-fan Inverted](flags/come-and-take-it-gpu/2-fan/svg/inverted.svg) **inverted** | ![2-fan FGS dark](flags/come-and-take-it-gpu/2-fan/svg/fgs-dark.svg) **fgs-dark** |
+| ![2-fan Lone star](flags/come-and-take-it-gpu/2-fan/svg/lone-star.svg) **lone-star** | ![2-fan Navy](flags/come-and-take-it-gpu/2-fan/svg/navy.svg) **navy** | ![2-fan Parchment](flags/come-and-take-it-gpu/2-fan/svg/parchment.svg) **parchment** |
+| ![2-fan Gadsden yellow](flags/come-and-take-it-gpu/2-fan/svg/gadsden-yellow.svg) **gadsden-yellow** | ![2-fan Terminal](flags/come-and-take-it-gpu/2-fan/svg/terminal.svg) **terminal** | |
+
+**3-fan**
+
+| | | |
+|---|---|---|
+| ![3-fan Classic](flags/come-and-take-it-gpu/3-fan/svg/classic.svg) **classic** | ![3-fan Inverted](flags/come-and-take-it-gpu/3-fan/svg/inverted.svg) **inverted** | ![3-fan FGS dark](flags/come-and-take-it-gpu/3-fan/svg/fgs-dark.svg) **fgs-dark** |
+| ![3-fan Lone star](flags/come-and-take-it-gpu/3-fan/svg/lone-star.svg) **lone-star** | ![3-fan Navy](flags/come-and-take-it-gpu/3-fan/svg/navy.svg) **navy** | ![3-fan Parchment](flags/come-and-take-it-gpu/3-fan/svg/parchment.svg) **parchment** |
+| ![3-fan Gadsden yellow](flags/come-and-take-it-gpu/3-fan/svg/gadsden-yellow.svg) **gadsden-yellow** | ![3-fan Terminal](flags/come-and-take-it-gpu/3-fan/svg/terminal.svg) **terminal** | |
+
+Both versions also include `transparent-black` and `transparent-white` with no background.
+
+| Scheme | Background | GPU and text | Star |
+|---|---|---|---|
+| classic | `#FFFFFF` | `#111111` | `#111111` |
+| inverted | `#0B0B0C` | `#F2F2F0` | `#F2F2F0` |
+| fgs-dark | `#0B0B0C` | `#E8E8E6` | `#EC5C39` |
+| lone-star | `#FFFFFF` | `#002868` | `#BF0A30` |
+| navy | `#002868` | `#FFFFFF` | `#BF0A30` |
+| parchment | `#EDE3CC` | `#1E1A14` | `#1E1A14` |
+| gadsden-yellow | `#F5C518` | `#111111` | `#111111` |
+| terminal | `#000000` | `#33FF66` | `#33FF66` |
+| transparent-black | none | `#111111` | `#111111` |
+| transparent-white | none | `#FFFFFF` | `#FFFFFF` |
+
+**Files:** `flags/come-and-take-it-gpu/2-fan/` and `flags/come-and-take-it-gpu/3-fan/` each hold `svg/` (text baked to vector outlines), `pdf/` for print, and `png/` at 3000×2000; `flags/come-and-take-it-gpu/source/` holds `build.py` and `build.sh`.
+
+**Rebuilding:** run `sh flags/come-and-take-it-gpu/source/build.sh` with Python 3 and [Typst](https://typst.app) installed. To add a scheme, add a tuple to `SCHEMES` in `build.py` and re-run.
+
 ## License
 
 Licensed under [CC BY-NC 4.0](LICENSE.md): free to share and adapt with credit, no commercial use without written permission. See [LICENSE.md](LICENSE.md) for how to give credit.
